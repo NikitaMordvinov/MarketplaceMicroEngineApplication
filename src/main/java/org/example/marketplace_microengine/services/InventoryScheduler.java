@@ -15,6 +15,7 @@ import java.util.List;
 public class InventoryScheduler {
 
     private final ProductRepository productRepository;
+    private final CurrencyService currencyService;
 
     @Scheduled(fixedRate = 60000)
     public void checkOutOfStockProducts() {
@@ -28,5 +29,7 @@ public class InventoryScheduler {
         } else {
             log.info("Все товары в наличии.");
         }
+
+        currencyService.fetchExchangeRates();
     }
 }
